@@ -19,7 +19,7 @@
 
   try {
     const repos = (await fetchRepos())
-      .filter(r => !r.fork)
+      .filter(r => !r.fork && !["portfolio", "kahlz"].includes(r.name.toLowerCase()))
       .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
     const latest = repos[0]?.pushed_at;
 
@@ -37,7 +37,7 @@
       li.innerHTML =
         `<a class="trail__name" href="${r.html_url}">${r.name}</a>` +
         (r.description ? `<span class="trail__desc">${r.description}</span>` : "") +
-        `<span class="trail__time measured">${new Date(r.pushed_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}</span>` +
+        `<span class="trail__time measured">${new Date(r.pushed_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</span>` +
         (r.stargazers_count ? `<span class="trail__meta measured">${r.stargazers_count}★</span>` : "");
       spine.appendChild(li);
     });
@@ -68,7 +68,7 @@
 
   /* mascot: Three.js voxel dev room. drag to spin, otherwise sits still */
   const canvas = document.querySelector("[data-mascot] canvas");
-  if (canvas && !reduce) {
+  if (canvas) {
     import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js").then((THREE) => {
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -325,7 +325,7 @@
         const m = new THREE.Mesh(cube, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
         world.add(m); return m;
       });
-      renderer.setAnimationLoop(ms => {
+      renderer.setAnimationLoop(!reduce ? ms => {
         puffs.forEach((m, i) => {
           const t = (ms / 2400 + i / puffs.length) % 1;
           m.position.set(top.x + Math.sin(t * 7 + i) * 0.04, top.y + 0.13 + t * 0.45, top.z + Math.cos(t * 6 + i) * 0.03);
@@ -333,9 +333,35 @@
           m.material.opacity = 0.7 * Math.sin(t * Math.PI);
         });
         render();
-      });
+      } : null);
     }).catch(() => {
-      canvas.closest("[data-mascot]").querySelector("img")?.remove();
+      canvas.style.display = "none";
     });
   }
+
+  /* terminal + project filter */
+  const out = document.getElementById("term-out");
+  const input = document.getElementById("term-in");
+  const names = [...document.querySelectorAll(".card h3")].map(h => h.textContent);
+  const cmds = {
+    help: "whoami, projects, stack, github, clear",
+    whoami: "Kahlz. I build things that run on their own.",
+    projects: names.join("\n"),
+    stack: "JavaScript, Python, Next.js, React, Android WebView",
+    github: "github.com/Kahlz"
+  };
+  const run = raw => {
+    const c = raw.trim().toLowerCase();
+    if (!c) return;
+    if (c === "clear") { out.textContent = ""; return; }
+    out.textContent += `\n$ ${c}\n${Object.hasOwn(cmds, c) ? cmds[c] : "command not found. try: help"}`;
+    out.scrollTop = out.scrollHeight;
+  };
+  document.getElementById("term-form").addEventListener("submit", e => { e.preventDefault(); run(input.value); input.value = ""; });
+  document.querySelectorAll(".term__keys button").forEach(b => b.addEventListener("click", () => run(b.textContent)));
+  const filters = document.querySelectorAll(".filters button");
+  filters.forEach(b => b.addEventListener("click", () => {
+    filters.forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".card").forEach(c => c.hidden = b.dataset.f !== "all" && c.dataset.kind !== b.dataset.f);
+  }));
 })();
