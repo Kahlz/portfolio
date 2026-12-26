@@ -15,7 +15,6 @@
   };
 
   const trail = document.querySelector("[data-work]");
-  const projEl = document.querySelector("[data-projects]");
   const stamp = document.getElementById("last-pushed");
 
   try {
@@ -44,30 +43,11 @@
     });
     trail.appendChild(spine);
 
-    /* projects: curated list from data.json */
-    if (projEl) {
-      let projects = [];
-      try {
-        const dr = await fetch("data.json");
-        if (dr.ok) projects = (await dr.json()).projects || [];
-      } catch { projects = []; }
-      if (projects.length) {
-        projEl.innerHTML = "";
-        const ol = document.createElement("ol");
-        ol.className = "trail__list";
-        ol.setAttribute("role", "list");
-        projects.forEach((p, i) => {
-          const li = document.createElement("li");
-          li.className = "trail__row" + (i === 0 ? " trail__row--current" : "");
-          li.innerHTML =
-            `<a class="trail__name" href="${p.url}">${p.name}</a>` +
-            `<span class="trail__desc">${p.desc}</span>` +
-            `<span class="trail__meta measured">${p.lang || ""}</span>`;
-          ol.appendChild(li);
-        });
-        projEl.appendChild(ol);
-      }
-    }
+    /* live status under the hero */
+    const sRepos = document.querySelector("[data-status-repos]");
+    const sPush = document.querySelector("[data-status-push]");
+    if (sRepos) sRepos.textContent = String(repos.length);
+    if (sPush && latest) sPush.textContent = new Date(latest).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
     if (!reduce && repos.length) {
       anime({
@@ -82,6 +62,8 @@
     }
   } catch {
     trail.innerHTML = '<p class="trail__empty measured">no record on file</p>';
+    document.querySelector("[data-status-repos]")?.replaceChildren("–");
+    document.querySelector("[data-status-push]")?.replaceChildren("–");
   }
 
   /* mascot: Three.js voxel scene — drag to spin, auto-rotates when idle */
@@ -95,10 +77,11 @@
       const cam = new THREE.PerspectiveCamera(38, canvas.clientWidth / canvas.clientHeight, 0.1, 60);
       cam.position.set(0, 1.5, 4.2);
 
-      /* lights: blue/silver */
-      scene.add(new THREE.AmbientLight(0x2a3548, 1.1));
-      const key = new THREE.DirectionalLight(0x8fb4e8, 0.7); key.position.set(2, 4, 3); scene.add(key);
-      const fill = new THREE.PointLight(0x4a7ba8, 0.9, 12); fill.position.set(-2, 1, 2); scene.add(fill);
+      /* lights: blue/silver, brighter */
+      scene.add(new THREE.AmbientLight(0x3a4a60, 1.4));
+      const key = new THREE.DirectionalLight(0xbfd8f0, 1.0); key.position.set(2, 4, 3); scene.add(key);
+      const fill = new THREE.PointLight(0x5a8bc0, 1.4, 14); fill.position.set(-2, 1, 2); scene.add(fill);
+      const screenGlow = new THREE.PointLight(0x6fd8ff, 0.8, 3); screenGlow.position.set(0, 0.8, -0.2); world.add(screenGlow);
 
       const M = {
         floor: new THREE.MeshStandardMaterial({ color: 0x1a2030, roughness: 0.9 }),
