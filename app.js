@@ -66,7 +66,7 @@
     document.querySelector("[data-status-push]")?.replaceChildren("–");
   }
 
-  /* mascot: Three.js voxel scene — drag to spin, auto-rotates when idle */
+  /* mascot: Three.js voxel scene — Hare in her room. drag to spin, auto-rotates when idle */
   const canvas = document.querySelector("[data-mascot] canvas");
   if (canvas && !reduce) {
     import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js").then((THREE) => {
@@ -75,32 +75,38 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       const scene = new THREE.Scene();
       const cam = new THREE.PerspectiveCamera(38, canvas.clientWidth / canvas.clientHeight, 0.1, 60);
-      cam.position.set(0, 1.5, 4.2);
+      cam.position.set(0, 1.4, 4.0);
 
-      /* lights: blue/silver, brighter */
-      scene.add(new THREE.AmbientLight(0x3a4a60, 1.4));
-      const key = new THREE.DirectionalLight(0xbfd8f0, 1.0); key.position.set(2, 4, 3); scene.add(key);
-      const fill = new THREE.PointLight(0x5a8bc0, 1.4, 14); fill.position.set(-2, 1, 2); scene.add(fill);
-      const screenGlow = new THREE.PointLight(0x6fd8ff, 0.8, 3); screenGlow.position.set(0, 0.8, -0.2); world.add(screenGlow);
+      /* warm room light */
+      scene.add(new THREE.AmbientLight(0x8a94a8, 1.6));
+      const sun = new THREE.DirectionalLight(0xfff2dd, 1.1); sun.position.set(3, 5, 2); scene.add(sun);
+      const fill = new THREE.PointLight(0xbfd8f0, 0.6, 14); fill.position.set(-2, 1.2, 2); scene.add(fill);
 
       const M = {
-        floor: new THREE.MeshStandardMaterial({ color: 0x1a2030, roughness: 0.9 }),
-        desk: new THREE.MeshStandardMaterial({ color: 0x2e3a4f, roughness: 0.7 }),
-        deskTop: new THREE.MeshStandardMaterial({ color: 0x3a4a60, roughness: 0.6 }),
-        monitor: new THREE.MeshStandardMaterial({ color: 0x0c1018, roughness: 0.4 }),
-        screen: new THREE.MeshStandardMaterial({ color: 0x6fd8ff, emissive: 0x6fd8ff, emissiveIntensity: 0.7 }),
-        rack: new THREE.MeshStandardMaterial({ color: 0x22283a, roughness: 0.8 }),
-        led1: new THREE.MeshStandardMaterial({ color: 0x3fa9ff, emissive: 0x3fa9ff, emissiveIntensity: 1.4 }),
-        led2: new THREE.MeshStandardMaterial({ color: 0x7dffb0, emissive: 0x7dffb0, emissiveIntensity: 1.2 }),
-        led3: new THREE.MeshStandardMaterial({ color: 0xffd27d, emissive: 0xffd27d, emissiveIntensity: 1.2 }),
-        hair: new THREE.MeshStandardMaterial({ color: 0xd8dde6, roughness: 0.5 }),
-        hairTip: new THREE.MeshStandardMaterial({ color: 0xa8b2c8, roughness: 0.5 }),
-        skin: new THREE.MeshStandardMaterial({ color: 0xf0d8c8, roughness: 0.6 }),
-        eye: new THREE.MeshStandardMaterial({ color: 0x3fc8b0, emissive: 0x3fc8b0, emissiveIntensity: 0.4 }),
-        uniform: new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.6 }),
-        pants: new THREE.MeshStandardMaterial({ color: 0x3a4a60, roughness: 0.7 }),
-        boot: new THREE.MeshStandardMaterial({ color: 0x22283a, roughness: 0.8 }),
-        chair: new THREE.MeshStandardMaterial({ color: 0x2a3040, roughness: 0.8 }),
+        floor:  new THREE.MeshStandardMaterial({ color: 0x9a8878, roughness: 0.9 }),
+        wall:   new THREE.MeshStandardMaterial({ color: 0xd8dce8, roughness: 0.9 }),
+        desk:   new THREE.MeshStandardMaterial({ color: 0xc9a878, roughness: 0.7 }),
+        monitor:new THREE.MeshStandardMaterial({ color: 0x1a1d28, roughness: 0.4 }),
+        screen: new THREE.MeshStandardMaterial({ color: 0x7fe8ff, emissive: 0x7fe8ff, emissiveIntensity: 0.6 }),
+        tower:  new THREE.MeshStandardMaterial({ color: 0x22283a, roughness: 0.7 }),
+        led:    new THREE.MeshStandardMaterial({ color: 0x5a6a85, roughness: 0.5 }),
+        can:    new THREE.MeshStandardMaterial({ color: 0x3fa9ff, roughness: 0.4, metalness: 0.3 }),
+        canY:   new THREE.MeshStandardMaterial({ color: 0xffd27d, roughness: 0.4, metalness: 0.3 }),
+        bookA:  new THREE.MeshStandardMaterial({ color: 0xc94f4f, roughness: 0.8 }),
+        bookB:  new THREE.MeshStandardMaterial({ color: 0x4f7ac9, roughness: 0.8 }),
+        bookC:  new THREE.MeshStandardMaterial({ color: 0x4fc97a, roughness: 0.8 }),
+        leaf:   new THREE.MeshStandardMaterial({ color: 0x3a8f4f, roughness: 0.8 }),
+        pot:    new THREE.MeshStandardMaterial({ color: 0xd88a4f, roughness: 0.8 }),
+        hair:   new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.4 }),
+        hairTip:new THREE.MeshStandardMaterial({ color: 0xd8dde6, roughness: 0.4 }),
+        skin:   new THREE.MeshStandardMaterial({ color: 0xf0d8c8, roughness: 0.6 }),
+        eye:    new THREE.MeshStandardMaterial({ color: 0x3fc8b0, emissive: 0x3fc8b0, emissiveIntensity: 0.4 }),
+        jacket: new THREE.MeshStandardMaterial({ color: 0x2a2a30, roughness: 0.6 }),
+        patch:  new THREE.MeshStandardMaterial({ color: 0xffd27d, emissive: 0xffd27d, emissiveIntensity: 0.3 }),
+        pants:  new THREE.MeshStandardMaterial({ color: 0x3a4a60, roughness: 0.7 }),
+        boot:   new THREE.MeshStandardMaterial({ color: 0x22283a, roughness: 0.8 }),
+        chair:  new THREE.MeshStandardMaterial({ color: 0x4a5a6a, roughness: 0.8 }),
+        rug:    new THREE.MeshStandardMaterial({ color: 0x5a8bc0, roughness: 0.9 }),
       };
 
       const vox = (x, y, z, w, h, d, mat, parent) => {
@@ -108,71 +114,75 @@
         m.position.set(x, y, z); (parent || scene).add(m); return m;
       };
 
-      /* scene group (spinnable) */
       const world = new THREE.Group(); scene.add(world);
 
-      /* floor */
-      vox(0, -0.1, 0, 12, 0.2, 8, M.floor, world);
+      /* floor + wall + rug */
+      vox(0, -0.1, 0, 10, 0.2, 7, M.floor, world);
+      vox(0, 1.2, -3.4, 10, 2.6, 0.2, M.wall, world);
+      vox(0, 0.01, 0.8, 3.5, 0.04, 2.2, M.rug, world);
 
-      /* desk */
-      const desk = new THREE.Group(); desk.position.set(0, 0, 0); world.add(desk);
-      vox(0, 0.55, 0, 2.4, 0.1, 1.1, M.deskTop, desk);
-      vox(-1.1, 0.28, 0, 0.12, 0.55, 0.9, M.desk, desk);
-      vox(1.1, 0.28, 0, 0.12, 0.55, 0.9, M.desk, desk);
-      /* monitors */
-      const mon = (x, z, ry) => {
-        const g = new THREE.Group(); g.position.set(x, 0.6, z); g.rotation.y = ry;
-        vox(0, 0.35, 0, 0.05, 0.5, 0.05, M.monitor, g);
-        vox(0, 0.35, -0.04, 0.7, 0.42, 0.04, M.screen, g);
-        vox(0, 0.12, 0, 0.3, 0.25, 0.05, M.monitor, g);
-        desk.add(g);
-      };
-      mon(0, -0.25, 0); mon(-0.85, -0.15, 0.5); mon(0.85, -0.15, -0.5);
-      /* keyboard */
-      vox(0, 0.62, 0.35, 0.7, 0.05, 0.25, M.monitor, desk);
+      /* desk + monitor + tower */
+      const desk = new THREE.Group(); world.add(desk);
+      vox(0, 0.55, -2.2, 2.6, 0.1, 1.2, M.desk, desk);
+      vox(-1.2, 0.28, -2.2, 0.12, 0.55, 1.0, M.desk, desk);
+      vox(1.2, 0.28, -2.2, 0.12, 0.55, 1.0, M.desk, desk);
+      /* monitor */
+      const mon = new THREE.Group(); mon.position.set(-0.3, 0.6, -2.4); world.add(mon);
+      vox(0, 0.06, 0, 0.3, 0.12, 0.3, M.monitor, mon);
+      vox(0, 0.42, -0.04, 0.06, 0.55, 0.06, M.monitor, mon);
+      vox(0, 0.42, -0.08, 0.75, 0.45, 0.05, M.screen, mon);
+      const glow = new THREE.PointLight(0x7fe8ff, 0.5, 2.5); glow.position.set(-0.3, 1.0, -2.2); world.add(glow);
+      /* PC tower */
+      const pc = new THREE.Group(); pc.position.set(0.9, 0, -2.5); world.add(pc);
+      vox(0, 0.45, 0, 0.35, 0.9, 0.5, M.tower, pc);
+      vox(0.1, 0.65, 0.26, 0.08, 0.08, 0.04, M.led, pc);
+      vox(0.1, 0.45, 0.26, 0.08, 0.08, 0.04, M.screen, pc);
 
-      /* hare figure */
-      const hare = new THREE.Group(); hare.position.set(0, 0, 0.55); world.add(hare);
-      vox(0, 0.15, 0.7, 0.5, 0.1, 0.5, M.chair, hare);
-      vox(0, 0.45, 0.92, 0.5, 0.6, 0.08, M.chair, hare);
-      vox(-0.18, 0.25, 0.3, 0.14, 0.35, 0.14, M.pants, hare);
-      vox(0.18, 0.25, 0.3, 0.14, 0.35, 0.14, M.pants, hare);
-      vox(-0.18, 0.08, 0.2, 0.16, 0.12, 0.22, M.boot, hare);
-      vox(0.18, 0.08, 0.2, 0.16, 0.12, 0.22, M.boot, hare);
-      vox(0, 0.65, 0.55, 0.5, 0.5, 0.3, M.uniform, hare);
-      vox(-0.32, 0.62, 0.35, 0.12, 0.12, 0.4, M.uniform, hare);
-      vox(0.32, 0.62, 0.35, 0.12, 0.12, 0.4, M.uniform, hare);
-      vox(0, 1.15, 0.5, 0.4, 0.4, 0.38, M.skin, hare);
-      vox(0, 1.35, 0.5, 0.44, 0.14, 0.4, M.hair, hare);
-      vox(-0.22, 1.15, 0.52, 0.1, 0.45, 0.3, M.hair, hare);
-      vox(0.22, 1.15, 0.52, 0.1, 0.45, 0.3, M.hair, hare);
-      vox(0, 1.3, 0.72, 0.4, 0.5, 0.12, M.hairTip, hare);
-      vox(-0.15, 0.95, 0.68, 0.12, 0.5, 0.1, M.hairTip, hare);
-      vox(0.15, 0.95, 0.68, 0.12, 0.5, 0.1, M.hairTip, hare);
-      vox(-0.1, 1.15, 0.71, 0.12, 0.1, 0.05, M.eye, hare);
-      vox(0.1, 1.15, 0.71, 0.12, 0.1, 0.05, M.eye, hare);
+      /* soda cans on desk */
+      vox(-0.9, 0.62, -1.9, 0.12, 0.2, 0.12, M.can, world);
+      vox(-0.72, 0.62, -1.95, 0.12, 0.2, 0.12, M.canY, world);
 
-      /* server racks */
-      const rack = (x, z) => {
-        const g = new THREE.Group(); g.position.set(x, 0, z); world.add(g);
-        vox(0, 1, 0, 0.6, 2.0, 0.5, M.rack, g);
-        for (let i = 0; i < 5; i++) {
-          const y = 0.2 + i * 0.38;
-          vox(0, y, 0.26, 0.5, 0.26, 0.04, M.monitor, g);
-          vox(-0.12, y, 0.28, 0.08, 0.08, 0.04, M.led1, g);
-          vox(0.12, y, 0.28, 0.08, 0.08, 0.04, M.led2, g);
-        }
-      };
-      rack(-3.2, -2); rack(-2.4, -2); rack(3.2, -2); rack(2.4, -2); rack(-4.2, -1.2); rack(4.2, -1.2);
+      /* books stacked */
+      vox(0.6, 0.6, -1.8, 0.4, 0.06, 0.3, M.bookA, world);
+      vox(0.58, 0.66, -1.82, 0.38, 0.06, 0.28, M.bookB, world);
+      vox(0.62, 0.72, -1.8, 0.36, 0.06, 0.26, M.bookC, world);
 
-      /* bg figures */
-      const bgFig = (x, z, col) => {
-        const g = new THREE.Group(); g.position.set(x, 0, z); world.add(g);
-        vox(0, 0.6, 0, 0.3, 0.45, 0.25, new THREE.MeshStandardMaterial({ color: col, roughness: 0.7 }), g);
-        vox(0, 0.95, 0, 0.25, 0.25, 0.24, M.skin, g);
-        vox(0, 1.12, 0, 0.27, 0.1, 0.26, M.hairTip, g);
-      };
-      bgFig(-2.0, -1.0, 0x5a6a85); bgFig(2.0, -1.0, 0x6a5a85);
+      /* plant */
+      const plant = new THREE.Group(); plant.position.set(-1.6, 0, -0.5); world.add(plant);
+      vox(0, 0.12, 0, 0.25, 0.24, 0.25, M.pot, plant);
+      vox(0, 0.35, 0, 0.18, 0.3, 0.18, M.leaf, plant);
+      vox(0.08, 0.42, 0.05, 0.1, 0.18, 0.1, M.leaf, plant);
+      vox(-0.08, 0.38, -0.04, 0.1, 0.2, 0.1, M.leaf, plant);
+
+      /* Hare — white hair, ponytail, green eyes, Veritas jacket */
+      const hare = new THREE.Group(); hare.position.set(0.1, 0, -1.7); hare.rotation.y = 0.15; world.add(hare);
+      /* chair */
+      vox(0, 0.3, 0.45, 0.45, 0.08, 0.45, M.chair, hare);
+      vox(0, 0.55, 0.68, 0.45, 0.55, 0.08, M.chair, hare);
+      /* legs on chair */
+      vox(-0.15, 0.22, 0.2, 0.14, 0.35, 0.14, M.pants, hare);
+      vox(0.15, 0.22, 0.2, 0.14, 0.35, 0.14, M.pants, hare);
+      vox(-0.15, 0.06, 0.1, 0.16, 0.12, 0.22, M.boot, hare);
+      vox(0.15, 0.06, 0.1, 0.16, 0.12, 0.22, M.boot, hare);
+      /* torso — Veritas jacket (dark, yellow patch) */
+      vox(0, 0.62, 0.4, 0.48, 0.48, 0.28, M.jacket, hare);
+      vox(-0.3, 0.6, 0.22, 0.12, 0.12, 0.38, M.jacket, hare); /* arm */
+      vox(0.3, 0.6, 0.22, 0.12, 0.12, 0.38, M.jacket, hare);
+      vox(0.12, 0.72, 0.55, 0.12, 0.1, 0.03, M.patch, hare); /* yellow patch */
+      /* head */
+      vox(0, 1.1, 0.38, 0.38, 0.38, 0.36, M.skin, hare);
+      /* white hair — cap */
+      vox(0, 1.28, 0.38, 0.42, 0.14, 0.4, M.hair, hare);
+      vox(-0.21, 1.1, 0.4, 0.1, 0.42, 0.28, M.hair, hare);
+      vox(0.21, 1.1, 0.4, 0.1, 0.42, 0.28, M.hair, hare);
+      /* ponytail — flows to the right */
+      vox(0.28, 0.95, 0.55, 0.12, 0.55, 0.1, M.hairTip, hare);
+      vox(0.38, 0.7, 0.6, 0.12, 0.4, 0.1, M.hairTip, hare);
+      /* hair clip */
+      vox(0.28, 1.2, 0.58, 0.1, 0.08, 0.12, M.patch, hare);
+      /* green eyes */
+      vox(-0.1, 1.1, 0.57, 0.1, 0.08, 0.04, M.eye, hare);
+      vox(0.1, 1.1, 0.57, 0.1, 0.08, 0.04, M.eye, hare);
 
       /* drag to spin */
       let dragging = false, px = 0, rotY = 0, autoRot = true;
@@ -186,15 +196,12 @@
       canvas.addEventListener("pointercancel", () => { dragging = false; });
 
       let t = 0;
-      const ledMats = [M.led1, M.led2, M.led3];
       const loop = () => {
         t += 0.016;
-        if (autoRot && !dragging) rotY += 0.003;
+        if (autoRot && !dragging) rotY += 0.0025;
         world.rotation.y = rotY;
-        ledMats.forEach((m, i) => {
-          const s = 0.5 + 0.5 * Math.sin(t * (1.2 + i * 0.5) + i);
-          m.emissiveIntensity = 0.6 + s * 1.2;
-        });
+        /* subtle screen flicker */
+        M.screen.emissiveIntensity = 0.55 + 0.1 * Math.sin(t * 2);
         renderer.render(scene, cam);
         requestAnimationFrame(loop);
       };
