@@ -146,24 +146,51 @@
       vox(-1.9, 1.65, 1.4, 0.45, 0.35, 0.45, 0xffc978, 0.9);
       const lamp = new THREE.PointLight(0xffb866, 4, 5); lamp.position.set(-1.6, 1.6, 1.4); world.add(lamp);
 
-      /* rug, chair */
+      /* rug */
       vox(0.1, 0.02, -0.2, 2.6, 0.03, 1.9, 0xa8566a);
       vox(0.1, 0.035, -0.2, 2.2, 0.03, 1.5, 0xd18a76);
-      vox(0, 0.22, -0.9, 0.1, 0.4, 0.1, 0x2c2f3f);
-      vox(0, 0.06, -0.9, 0.6, 0.07, 0.6, 0x2c2f3f);
-      vox(0, 0.45, -0.9, 0.65, 0.1, 0.6, 0x4d9a8f);
-      vox(0, 0.85, -0.58, 0.65, 0.75, 0.1, 0x4d9a8f);
 
-      /* mascot: a small robot, turned to face the viewer */
-      vox(-0.18, 0.55, -1.0, 0.2, 0.14, 0.45, 0x8f98ab);
-      vox(0.18, 0.55, -1.0, 0.2, 0.14, 0.45, 0x8f98ab);
-      vox(0, 0.85, -0.8, 0.5, 0.45, 0.3, 0xf0a53c);
-      vox(0, 1.38, -0.8, 0.66, 0.52, 0.45, 0xdfe3ea);
-      vox(0, 1.38, -0.56, 0.52, 0.34, 0.04, 0x1b2030);
-      [-0.12, 0.12].forEach(x => vox(x, 1.4, -0.53, 0.09, 0.11, 0.02, 0xffd36b, 1));
-      vox(0, 1.74, -0.8, 0.05, 0.22, 0.05, 0x8f98ab);
-      vox(0, 1.89, -0.8, 0.13, 0.13, 0.13, 0xff6f61, 0.8);
-      [-0.33, 0.33].forEach(x => vox(x, 0.85, -0.8, 0.13, 0.38, 0.15, 0x8f98ab));
+      /* chair and person share one group, so head, body and seat face the same way.
+         Built facing -z, then turned 90 degrees from the desk. */
+      const seat = new THREE.Group();
+      seat.position.set(0, 0, -0.7); seat.rotation.y = Math.PI / 2; world.add(seat);
+      const sit = (...box) => seat.add(vox(...box));
+
+      /* chair */
+      sit(0, 0.07, 0, 0.62, 0.07, 0.12, 0x2c2f3f);
+      sit(0, 0.07, 0, 0.12, 0.07, 0.62, 0x2c2f3f);
+      sit(0, 0.26, 0, 0.1, 0.34, 0.1, 0x2c2f3f);
+      sit(0, 0.47, 0, 0.64, 0.1, 0.6, 0x4d9a8f);
+      sit(0, 0.6, 0.31, 0.1, 0.26, 0.08, 0x2c2f3f);
+      sit(0, 0.86, 0.33, 0.56, 0.48, 0.08, 0x4d9a8f);
+
+      /* legs and shoes */
+      [-0.14, 0.14].forEach(x => {
+        sit(x, 0.59, -0.19, 0.18, 0.15, 0.46, 0x3a4a60);
+        sit(x, 0.34, -0.38, 0.16, 0.4, 0.15, 0x3a4a60);
+        sit(x, 0.11, -0.43, 0.18, 0.11, 0.26, 0xe8e2d4);
+      });
+
+      /* hoodie and arms */
+      sit(0, 0.88, 0.06, 0.48, 0.48, 0.28, 0xe9b44c);
+      [-0.31, 0.31].forEach(x => {
+        sit(x, 0.91, 0.02, 0.13, 0.34, 0.16, 0xe9b44c);
+        sit(x, 0.77, -0.16, 0.13, 0.13, 0.32, 0xe9b44c);
+        sit(x, 0.77, -0.36, 0.11, 0.1, 0.1, 0xf0c7a8);
+      });
+
+      /* head, face forward */
+      sit(0, 1.34, 0.04, 0.42, 0.42, 0.38, 0xf0c7a8);
+      [-0.1, 0.1].forEach(x => sit(x, 1.35, -0.16, 0.07, 0.08, 0.02, 0x3b2a2a));
+
+      /* long auburn hair, falling behind the chair */
+      sit(0, 1.58, 0.05, 0.48, 0.1, 0.44, 0x9c4a32);
+      sit(0, 1.51, -0.17, 0.46, 0.1, 0.04, 0x9c4a32);
+      [-0.23, 0.23].forEach(x => sit(x, 1.3, 0.09, 0.07, 0.5, 0.34, 0x9c4a32));
+      sit(0, 1.31, 0.27, 0.46, 0.48, 0.1, 0x9c4a32);
+      sit(0, 0.93, 0.43, 0.4, 0.5, 0.09, 0x9c4a32);
+      sit(0, 1.13, 0.37, 0.42, 0.14, 0.12, 0x9c4a32);
+      sit(0, 0.6, 0.44, 0.28, 0.18, 0.08, 0x9c4a32);
 
       /* plant and boxes */
       vox(1.9, 0.22, -1.9, 0.42, 0.44, 0.42, 0xc9714a);
