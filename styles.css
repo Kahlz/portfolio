@@ -104,7 +104,7 @@ a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent)
 .hero__status-item { color: var(--color-cool); }
 
 /* long document */
-.doc { padding-block: var(--section-gap-s) var(--section-gap); max-width: 46rem; }
+.doc { padding-block: var(--section-gap-s) var(--section-gap); max-width: 46rem; margin-inline: auto; }
 .doc > .container > p { margin-bottom: var(--space-xl); max-width: 62ch; }
 .doc__head { font-size: var(--text-section); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.1; color: var(--color-ink); margin-block: var(--section-gap-s) var(--space-xl); text-wrap: balance; }
 .doc__link { color: var(--color-ink); }
