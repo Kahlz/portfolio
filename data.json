@@ -1,0 +1,16 @@
+{
+  "projects": [
+    {
+      "name": "Reminder",
+      "desc": "Android reminder app. Keeps time, ships to a phone.",
+      "url": "https://github.com/Kahlz/Reminder",
+      "lang": "Java"
+    },
+    {
+      "name": "portfolio",
+      "desc": "This page. Keeps itself current from the repo record.",
+      "url": "https://github.com/Kahlz/portfolio",
+      "lang": "HTML/CSS/JS"
+    }
+  ]
+}

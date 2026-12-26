@@ -15,6 +15,7 @@
   };
 
   const trail = document.querySelector("[data-work]");
+  const projEl = document.querySelector("[data-projects]");
   const stamp = document.getElementById("last-pushed");
 
   try {
@@ -42,6 +43,31 @@
       spine.appendChild(li);
     });
     trail.appendChild(spine);
+
+    /* projects: curated list from data.json */
+    if (projEl) {
+      let projects = [];
+      try {
+        const dr = await fetch("data.json");
+        if (dr.ok) projects = (await dr.json()).projects || [];
+      } catch { projects = []; }
+      if (projects.length) {
+        projEl.innerHTML = "";
+        const ol = document.createElement("ol");
+        ol.className = "trail__list";
+        ol.setAttribute("role", "list");
+        projects.forEach((p, i) => {
+          const li = document.createElement("li");
+          li.className = "trail__row" + (i === 0 ? " trail__row--current" : "");
+          li.innerHTML =
+            `<a class="trail__name" href="${p.url}">${p.name}</a>` +
+            `<span class="trail__desc">${p.desc}</span>` +
+            `<span class="trail__meta measured">${p.lang || ""}</span>`;
+          ol.appendChild(li);
+        });
+        projEl.appendChild(ol);
+      }
+    }
 
     if (!reduce && repos.length) {
       anime({
