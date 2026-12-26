@@ -98,7 +98,8 @@ a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent)
 .hero__action { display: inline-block; margin-top: var(--space-xl); font-weight: 500; color: var(--color-accent); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); padding: 0.6rem 1.1rem; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
 .hero__action:hover { background: var(--color-accent-soft); }
 .hero__mascot { position: relative; }
-.hero__mascot-img { width: 100%; max-width: 380px; display: block; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
+.hero__mascot-canvas { width: 100%; max-width: 380px; aspect-ratio: 3/2; display: block; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); cursor: grab; touch-action: none; }
+.hero__mascot-canvas:active { cursor: grabbing; }
 .hero__mascot-label { position: absolute; bottom: -1.4rem; left: 0; color: var(--color-cool); }
 
 /* long document */
