@@ -75,7 +75,7 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       const scene = new THREE.Scene();
       const cam = new THREE.PerspectiveCamera(38, canvas.clientWidth / canvas.clientHeight, 0.1, 60);
-      cam.position.set(0, 1.4, 4.0);
+      cam.position.set(0, 1.4, 4.4);
 
       /* warm room light */
       scene.add(new THREE.AmbientLight(0x8a94a8, 1.6));
@@ -133,7 +133,7 @@
       vox(0, 0.42, -0.08, 0.75, 0.45, 0.05, M.screen, mon);
       const glow = new THREE.PointLight(0x7fe8ff, 0.5, 2.5); glow.position.set(-0.3, 1.0, -2.2); world.add(glow);
       /* PC tower */
-      const pc = new THREE.Group(); pc.position.set(0.9, 0, -2.5); world.add(pc);
+      const pc = new THREE.Group(); pc.position.set(0.75, 0, -2.5); world.add(pc);
       vox(0, 0.45, 0, 0.35, 0.9, 0.5, M.tower, pc);
       vox(0.1, 0.65, 0.26, 0.08, 0.08, 0.04, M.led, pc);
       vox(0.1, 0.45, 0.26, 0.08, 0.08, 0.04, M.screen, pc);
@@ -143,9 +143,9 @@
       vox(-0.72, 0.62, -1.95, 0.12, 0.2, 0.12, M.canY, world);
 
       /* books stacked */
-      vox(0.6, 0.6, -1.8, 0.4, 0.06, 0.3, M.bookA, world);
-      vox(0.58, 0.66, -1.82, 0.38, 0.06, 0.28, M.bookB, world);
-      vox(0.62, 0.72, -1.8, 0.36, 0.06, 0.26, M.bookC, world);
+      vox(0.48, 0.6, -1.8, 0.4, 0.06, 0.3, M.bookA, world);
+      vox(0.46, 0.66, -1.82, 0.38, 0.06, 0.28, M.bookB, world);
+      vox(0.5, 0.72, -1.8, 0.36, 0.06, 0.26, M.bookC, world);
 
       /* plant */
       const plant = new THREE.Group(); plant.position.set(-1.6, 0, -0.5); world.add(plant);

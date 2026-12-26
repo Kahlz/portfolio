@@ -132,6 +132,7 @@ a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent)
   .hero__inner { grid-template-columns: minmax(0, 1fr); }
   .hero__mascot { order: -1; margin-bottom: var(--space-xl); }
   .hero__mascot-img { max-width: 260px; }
+  .hero__mascot-canvas { max-width: 260px; }
   .trail__row { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
 }
 
