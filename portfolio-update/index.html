@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kahlz · portfolio</title>
+<meta name="description" content="Kahlz builds software. Quiet engineering, shipped work.">
+<link rel="icon" type="image/png" href="hare.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a class="nav__wordmark" href="#top">Kahlz</a>
+    <nav class="nav__links"><a href="#projects">projects</a><a href="#stack">stack</a><a href="#work">log</a></nav>
+    <a class="nav__contact" href="mailto:kahlz@users.noreply.github.com">contact</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Introduction">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="hero__head">I build things that run on their own.</p>
+        <p class="hero__lede">Quiet engineering, kept like a lab notebook: the value, the time, the reason.</p>
+        <a class="hero__action" href="#projects">see the work</a>
+        <div class="term">
+          <div class="term__bar">kahlz@portfolio: ~</div>
+          <div class="term__out" id="term-out" aria-live="polite">Type a command, or tap one below.</div>
+          <form class="term__line" id="term-form"><label for="term-in">$</label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+          <div class="term__keys"><button>whoami</button><button>projects</button><button>stack</button><button>contact</button></div>
+        </div>
+      </div>
+      <div class="hero__mascot" data-mascot aria-hidden="true">
+        <canvas class="hero__mascot-canvas" width="480" height="320"></canvas>
+        <div class="hero__status">
+          <span class="hero__status-item measured"><span data-status-repos>–</span> repos</span>
+          <span class="hero__status-item measured">last push <span data-status-push>–</span></span>
+          <span class="hero__status-item measured">up since 2022</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container block" id="projects">
+    <h2>Projects</h2>
+    <div class="filters"><button aria-pressed="true" data-f="all">all</button><button aria-pressed="false" data-f="web">web</button><button aria-pressed="false" data-f="android">android</button><button aria-pressed="false" data-f="tools">tools</button></div>
+    <div class="cards"><a class="card" data-kind="web" href="https://github.com/Kahlz/InfoUMKM"><h3>InfoUMKM</h3><p>Find and register local small businesses on a map, with search, categories and nearby picks.</p><small>Next.js · React · Leaflet</small></a><a class="card" data-kind="android" href="https://github.com/Kahlz/Reminder"><h3>Reminder</h3><p>Reminders for tasks, exams and practicals, with filter tabs.</p><small>HTML · WebView</small></a><a class="card" data-kind="android" href="https://github.com/Kahlz/DailySpending"><h3>DailySpending</h3><p>Daily expense tracker in rupiah, stored on the device.</p><small>HTML · WebView</small></a><a class="card" data-kind="android" href="https://github.com/Kahlz/KClock"><h3>KClock</h3><p>Digital clock with progress bars from year down to minute. Works offline.</p><small>HTML · WebView</small></a><a class="card" data-kind="android" href="https://github.com/Kahlz/Notes"><h3>Notes</h3><p>Jot an idea, mark it done, delete it. No accounts.</p><small>HTML · WebView</small></a><a class="card" data-kind="web" href="https://github.com/Kahlz/CuacaHarian"><h3>CuacaHarian</h3><p>Today’s hour-by-hour weather for any town: temperature, rain chance and wind.</p><small>HTML · Open-Meteo</small></a><a class="card" data-kind="tools" href="https://github.com/Kahlz/SorterDownloads"><h3>SorterDownloads</h3><p>Sorts a messy Downloads folder into category folders.</p><small>Python</small></a><a class="card" data-kind="tools" href="https://github.com/Kahlz/Project-Manager"><h3>Project-Manager</h3><p>Add, edit, delete and sort projects from a script.</p><small>Python · PrettyTable</small></a></div>
+  </section>
+  <section class="container block" id="stack"><h2>Stack</h2><dl class="stack"><dt>Web</dt><dd>JavaScript, HTML, CSS, Next.js, React</dd><dt>Mobile</dt><dd>Android WebView apps, Gradle</dd><dt>Scripts</dt><dd>Python</dd><dt>Tools</dt><dd>Git, GitHub Actions, Leaflet, Three.js</dd></dl></section>
+  <article class="doc">
+    <div class="container">
+      <p class="doc__intro">
+        I’m Kahlz. The work sits on <a class="doc__link" href="https://github.com/Kahlz">github.com/Kahlz</a>,
+        and this page re-reads it whenever a push lands, because the repositories are the record,
+        not a screenshot of them.
+      </p>
+      <h2 class="doc__head">The record</h2>
+      <div class="trail" id="work" data-work><p class="trail__empty measured">reading the record…</p></div>
+      <h2 class="doc__head">Sign it</h2>
+      <p class="doc__sign">
+        Say hello: <a class="doc__link doc__link--amber" href="mailto:kahlz@users.noreply.github.com">kahlz@users.noreply.github.com</a>.
+        
+      </p>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span class="footer__wordmark">Kahlz</span>
+    <span class="footer__stamp measured" id="last-pushed">last pushed</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
