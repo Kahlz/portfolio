@@ -151,9 +151,9 @@
       vox(0.1, 0.035, -0.2, 2.2, 0.03, 1.5, 0xd18a76);
 
       /* chair and person share one group, so head, body and seat face the same way.
-         Built facing -z, then turned 90 degrees from the desk. */
+         Turned 135 degrees to look toward the camera. */
       const seat = new THREE.Group();
-      seat.position.set(0, 0, -0.7); seat.rotation.y = Math.PI / 2; world.add(seat);
+      seat.position.set(0, 0, -0.7); seat.rotation.y = -Math.PI * 3 / 4; world.add(seat);
       const sit = (...box) => seat.add(vox(...box));
 
       /* chair */
@@ -164,33 +164,111 @@
       sit(0, 0.6, 0.31, 0.1, 0.26, 0.08, 0x2c2f3f);
       sit(0, 0.86, 0.33, 0.56, 0.48, 0.08, 0x4d9a8f);
 
-      /* legs and shoes */
-      [-0.14, 0.14].forEach(x => {
-        sit(x, 0.59, -0.19, 0.18, 0.15, 0.46, 0x3a4a60);
-        sit(x, 0.34, -0.38, 0.16, 0.4, 0.15, 0x3a4a60);
-        sit(x, 0.11, -0.43, 0.18, 0.11, 0.26, 0xe8e2d4);
-      });
+      /* a box stretched between two points, for bent arms and legs */
+      const limb = (from, to, thick, color) => {
+        const p = new THREE.Vector3(...from), dir = new THREE.Vector3(...to).sub(p);
+        const m = vox(0, 0, 0, thick, thick, dir.length() + thick / 2, color);
+        m.position.copy(p).addScaledVector(dir, 0.5);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.normalize());
+        seat.add(m);
+      };
 
-      /* hoodie and arms */
-      sit(0, 0.88, 0.06, 0.48, 0.48, 0.28, 0xe9b44c);
-      [-0.31, 0.31].forEach(x => {
-        sit(x, 0.91, 0.02, 0.13, 0.34, 0.16, 0xe9b44c);
-        sit(x, 0.77, -0.16, 0.13, 0.13, 0.32, 0xe9b44c);
-        sit(x, 0.77, -0.36, 0.11, 0.1, 0.1, 0xf0c7a8);
+      /* knees together, both feet tucked to one side */
+      [[-1, 0.12], [1, 0.12]].forEach(([k, footY]) => {
+        limb([k * 0.14, 0.58, 0.02], [k * 0.14, 0.58, -0.38], 0.17, 0x2a2a36);
+        limb([k * 0.14, 0.58, -0.38], [k * 0.11 + 0.2, footY, -0.46], 0.15, 0x2a2a36);
+        sit(k * 0.11 + 0.21, footY - 0.02, -0.51, 0.16, 0.12, 0.24, 0xe8e2d4);
       });
+      const upperStart = seat.children.length;
+
+      /* white skirt, school length */
+      const skirtGeo = new THREE.BoxGeometry(0.47, 0.21, 0.36, 14, 1, 4);
+      const pos = skirtGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const hem = 0.5 - z / 0.36; // 0 at the waist, 1 at the hem
+        const fold = Math.round((x + 0.235) * 29) % 2 ? 1 : -1;
+        x *= 1 + hem * 0.1;
+        if (y > 0) y += fold * 0.012 * hem;
+        else x *= 1 + hem * 0.02;
+        if (hem > 0.99) z += fold * 0.01;
+        pos.setXYZ(i, x, y, z);
+      }
+      skirtGeo.computeVertexNormals();
+      const skirt = new THREE.Mesh(skirtGeo, new THREE.MeshStandardMaterial({
+        color: 0xf7f7f2, roughness: 0.8, flatShading: true }));
+      skirt.position.set(0, 0.585, -0.11);
+      skirt.castShadow = skirt.receiveShadow = true;
+      seat.add(skirt);
+      /* black vertical stripes: along the top, then down over the hem */
+      [-0.18, -0.09, 0, 0.09, 0.18].forEach(x => {
+        limb([x, 0.703, 0.06], [x * 1.1, 0.703, -0.29], 0.014, 0x15161c);
+        limb([x * 1.1, 0.703, -0.29], [x * 1.12, 0.485, -0.295], 0.014, 0x15161c);
+      });
+      sit(0, 0.695, 0.07, 0.44, 0.035, 0.04, 0xd9dbe6); // waistband
+
+      /* white lab coat and arms */
+      sit(0, 0.88, 0.06, 0.48, 0.48, 0.28, 0xf7f7f2);
+      /* one hand holds the coffee, the other rests in her lap */
+      limb([0.3, 1.06, 0.04], [0.33, 0.8, -0.02], 0.14, 0xf7f7f2);
+      limb([0.33, 0.8, -0.02], [0.22, 0.92, -0.27], 0.12, 0xf7f7f2);
+      limb([-0.3, 1.06, 0.04], [-0.32, 0.79, -0.02], 0.14, 0xf7f7f2);
+      limb([-0.32, 0.79, -0.02], [-0.12, 0.73, -0.24], 0.12, 0xf7f7f2);
+      sit(-0.09, 0.73, -0.27, 0.1, 0.08, 0.1, 0xf0c7a8);
+      const mug = vox(0.14, 0.97, -0.3, 0.17, 0.2, 0.17, 0xd96c5f); seat.add(mug);
+      sit(0.14, 1.072, -0.3, 0.13, 0.01, 0.13, 0x4a2c1d);
+      sit(0.23, 0.94, -0.3, 0.07, 0.1, 0.08, 0xf0c7a8);
 
       /* head, face forward */
       sit(0, 1.34, 0.04, 0.42, 0.42, 0.38, 0xf0c7a8);
-      [-0.1, 0.1].forEach(x => sit(x, 1.35, -0.16, 0.07, 0.08, 0.02, 0x3b2a2a));
+      [-0.1, 0.1].forEach(x => seat.add(vox(x, 1.35, -0.16, 0.08, 0.09, 0.02, 0x26619c, 0.45)));
 
-      /* long auburn hair, falling behind the chair */
-      sit(0, 1.58, 0.05, 0.48, 0.1, 0.44, 0x9c4a32);
-      sit(0, 1.51, -0.17, 0.46, 0.1, 0.04, 0x9c4a32);
-      [-0.23, 0.23].forEach(x => sit(x, 1.3, 0.09, 0.07, 0.5, 0.34, 0x9c4a32));
-      sit(0, 1.31, 0.27, 0.46, 0.48, 0.1, 0x9c4a32);
-      sit(0, 0.93, 0.43, 0.4, 0.5, 0.09, 0x9c4a32);
-      sit(0, 1.13, 0.37, 0.42, 0.14, 0.12, 0x9c4a32);
-      sit(0, 0.6, 0.44, 0.28, 0.18, 0.08, 0x9c4a32);
+      /* long wolfcut: fluffy white top, choppy layers, blue ends */
+      const W = 0xf4f6fa, B = 0x26619c;
+      sit(0, 1.59, 0.06, 0.52, 0.12, 0.48, W);
+      [-0.14, 0.12].forEach((x, i) => sit(x, 1.68, 0.06 + i * 0.08, 0.16, 0.07, 0.18, W));
+      [-0.17, -0.06, 0.06, 0.17].forEach((x, i) =>
+        sit(x, 1.51 - (i % 3) * 0.02, -0.17, 0.11, 0.1 + (i % 3) * 0.04, 0.04, W));
+      [-1, 1].forEach(k => {
+        sit(k * 0.25, 1.4, 0.04, 0.09, 0.34, 0.36, W);
+        sit(k * 0.29, 1.21, 0.1, 0.09, 0.14, 0.24, W);
+        sit(k * 0.24, 1.08, -0.06, 0.06, 0.18, 0.08, W);
+      });
+      sit(0, 1.36, 0.28, 0.52, 0.42, 0.12, W);
+      sit(0, 1.08, 0.36, 0.56, 0.18, 0.1, W);
+      [-0.21, -0.07, 0.07, 0.21].forEach((x, i) => {
+        const h = i % 2 ? 0.38 : 0.26;
+        sit(x, 0.99 - h / 2, 0.42, 0.11, h, 0.08, i % 2 ? W : B);
+        sit(x, 0.95 - h, 0.42, 0.08, 0.1, 0.07, B);
+      });
+
+      /* black hoodie inside the open coat, and a small mouth */
+      sit(0, 0.88, -0.09, 0.2, 0.48, 0.02, 0x22232b);
+      sit(0, 1.12, -0.05, 0.3, 0.08, 0.14, 0x22232b);
+      sit(0, 1.23, -0.155, 0.09, 0.025, 0.02, 0xb8625a);
+
+      /* long front strands */
+      [-1, 1].forEach(k => {
+        sit(k * 0.215, 1.3, -0.17, 0.07, 0.42, 0.05, 0xf4f6fa);
+        sit(k * 0.2, 0.99, -0.13, 0.08, 0.26, 0.05, 0xf4f6fa);
+        sit(k * 0.2, 0.82, -0.13, 0.06, 0.1, 0.04, 0x26619c);
+      });
+
+      /* lean the upper body and chair back into a comfy recline */
+      const upper = new THREE.Group();
+      upper.position.set(0, 0.6, 0); upper.rotation.x = 0.22;
+      const chairBack = seat.children.filter(m => m.position.z > 0.3 && m.position.z < 0.35);
+      [...seat.children.slice(upperStart), ...chairBack].forEach(m => { m.position.y -= 0.6; upper.add(m); });
+      seat.add(upper);
+
+      /* cat on the desk */
+      vox(-0.98, 0.9, -1.75, 0.22, 0.2, 0.32, 0x4a4a55);
+      vox(-0.98, 1.08, -1.58, 0.22, 0.18, 0.18, 0x4a4a55);
+      [-0.07, 0.07].forEach(x => {
+        vox(-0.98 + x, 1.2, -1.58, 0.06, 0.07, 0.06, 0x4a4a55);
+        vox(-0.98 + x * 0.8, 1.1, -1.48, 0.04, 0.04, 0.02, 0xffd36b, 1);
+      });
+      vox(-0.98, 0.84, -1.98, 0.06, 0.06, 0.16, 0x4a4a55);
 
       /* plant and boxes */
       vox(1.9, 0.22, -1.9, 0.42, 0.44, 0.42, 0xc9714a);
@@ -200,7 +278,18 @@
       vox(1.75, 0.65, 1.2, 0.42, 0.3, 0.42, 0xd2ad7d);
 
       /* render only when something changes */
-      const render = () => renderer.render(scene, cam);
+      /* hide a wall, and what hangs on it, when it would block the view */
+      const walls = world.children.filter(m => m.isMesh && m.position.y > 0);
+      const backWall = walls.filter(m => m.position.z <= -2.38);
+      const leftWall = walls.filter(m => m.position.x <= -2.05);
+      const render = () => {
+        const sin = Math.sin(world.rotation.y), cos = Math.cos(world.rotation.y);
+        const showBack = -cam.position.x * sin - cam.position.z * cos <= 0;
+        const showLeft = -cam.position.x * cos + cam.position.z * sin <= 0;
+        backWall.forEach(m => m.visible = showBack);
+        leftWall.forEach(m => m.visible = showLeft);
+        renderer.render(scene, cam);
+      };
       const resize = () => {
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) return;
@@ -228,6 +317,23 @@
 
       new ResizeObserver(resize).observe(canvas);
       resize();
+
+      /* hot coffee steam: the only thing that moves on its own */
+      world.updateMatrixWorld(true);
+      const top = world.worldToLocal(mug.getWorldPosition(new THREE.Vector3()));
+      const puffs = Array.from({ length: 7 }, () => {
+        const m = new THREE.Mesh(cube, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
+        world.add(m); return m;
+      });
+      renderer.setAnimationLoop(ms => {
+        puffs.forEach((m, i) => {
+          const t = (ms / 2400 + i / puffs.length) % 1;
+          m.position.set(top.x + Math.sin(t * 7 + i) * 0.04, top.y + 0.13 + t * 0.45, top.z + Math.cos(t * 6 + i) * 0.03);
+          m.scale.setScalar(0.035 + t * 0.045);
+          m.material.opacity = 0.7 * Math.sin(t * Math.PI);
+        });
+        render();
+      });
     }).catch(() => {
       canvas.closest("[data-mascot]").querySelector("img")?.remove();
     });
