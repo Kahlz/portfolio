@@ -295,7 +295,7 @@
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         cam.aspect = w / h;
-        cam.zoom = Math.min(1, cam.aspect);
+        cam.zoom = Math.min(1, cam.aspect) * 0.88;
         cam.updateProjectionMatrix();
         render();
       };
@@ -319,21 +319,23 @@
       resize();
 
       /* hot coffee steam: the only thing that moves on its own */
-      world.updateMatrixWorld(true);
-      const top = world.worldToLocal(mug.getWorldPosition(new THREE.Vector3()));
-      const puffs = Array.from({ length: 7 }, () => {
-        const m = new THREE.Mesh(cube, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
-        world.add(m); return m;
-      });
-      renderer.setAnimationLoop(!reduce ? ms => {
-        puffs.forEach((m, i) => {
-          const t = (ms / 2400 + i / puffs.length) % 1;
-          m.position.set(top.x + Math.sin(t * 7 + i) * 0.04, top.y + 0.13 + t * 0.45, top.z + Math.cos(t * 6 + i) * 0.03);
-          m.scale.setScalar(0.035 + t * 0.045);
-          m.material.opacity = 0.7 * Math.sin(t * Math.PI);
+      if (!reduce) {
+        world.updateMatrixWorld(true);
+        const top = world.worldToLocal(mug.getWorldPosition(new THREE.Vector3()));
+        const puffs = Array.from({ length: 7 }, () => {
+          const m = new THREE.Mesh(cube, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
+          world.add(m); return m;
         });
-        render();
-      } : null);
+        renderer.setAnimationLoop(ms => {
+          puffs.forEach((m, i) => {
+            const t = (ms / 2400 + i / puffs.length) % 1;
+            m.position.set(top.x + Math.sin(t * 7 + i) * 0.04, top.y + 0.13 + t * 0.45, top.z + Math.cos(t * 6 + i) * 0.03);
+            m.scale.setScalar(0.035 + t * 0.045);
+            m.material.opacity = 0.7 * Math.sin(t * Math.PI);
+          });
+          render();
+        });
+      }
     }).catch(() => {
       canvas.style.display = "none";
     });
