@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kahlz · portfolio</title>
+<meta name="description" content="Kahlz builds software. Quiet engineering, shipped work.">
+<link rel="icon" type="image/png" href="hare.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a class="nav__wordmark" href="#top">Kahlz</a>
+    <span class="nav__stamp measured">veritas · millennial</span>
+    <a class="nav__contact" href="mailto:kahlz@users.noreply.github.com">contact</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Introduction">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="hero__head">I build things that run on their own.</p>
+        <p class="hero__lede">Quiet engineering, kept like a lab notebook: the value, the time, the reason.</p>
+        <a class="hero__action" href="#work">see the work</a>
+      </div>
+      <div class="hero__mascot" data-mascot aria-hidden="true">
+        <img class="hero__mascot-img" src="hare.png" alt="Omagari Hare, mascot from Blue Archive" width="480" height="320">
+        <span class="hero__mascot-label measured">hare, blue archive, support</span>
+      </div>
+    </div>
+  </section>
+
+  <article class="doc">
+    <div class="container">
+      <p>
+        I’m Kahlz. The work sits on <a class="doc__link" href="https://github.com/Kahlz">github.com/Kahlz</a>,
+        and this page re-reads it whenever a push lands, because the repositories are the record,
+        not a screenshot of them.
+      </p>
+      <h2 class="doc__head">What I build</h2>
+      <p>
+        Small systems with one job each: a reminder that keeps time, an app that ships to a phone,
+        a page that keeps itself current. The habit is the work: keep a notebook, sign it,
+        and let the values change when the source does.
+      </p>
+
+      <h2 class="doc__head">The record</h2>
+      <div class="trail" id="work" data-work>
+        <p class="trail__empty measured">reading the record…</p>
+      </div>
+
+      <h2 class="doc__head">Sign it</h2>
+      <p>
+        One line, in amber: <a class="doc__link doc__link--amber" href="mailto:kahlz@users.noreply.github.com">kahlz@users.noreply.github.com</a>.
+        A number without a time is nothing, so the record above keeps it.
+      </p>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span class="footer__wordmark">Kahlz</span>
+    <span class="footer__stamp measured" id="last-pushed">last pushed</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
