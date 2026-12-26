@@ -1,16 +1,82 @@
-{
-  "projects": [
-    {
-      "name": "Reminder",
-      "desc": "Android reminder app. Keeps time, ships to a phone.",
-      "url": "https://github.com/Kahlz/Reminder",
-      "lang": "Java"
-    },
-    {
-      "name": "portfolio",
-      "desc": "This page. Keeps itself current from the repo record.",
-      "url": "https://github.com/Kahlz/portfolio",
-      "lang": "HTML/CSS/JS"
-    }
-  ]
-}
+[
+  {
+    "name": "CuacaHarian",
+    "html_url": "https://github.com/Kahlz/CuacaHarian",
+    "description": null,
+    "pushed_at": "2026-12-19T12:45:20Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "DailySpending",
+    "html_url": "https://github.com/Kahlz/DailySpending",
+    "description": null,
+    "pushed_at": "2026-12-24T07:46:49Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "InfoUMKM",
+    "html_url": "https://github.com/Kahlz/InfoUMKM",
+    "description": null,
+    "pushed_at": "2026-12-20T05:05:30Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "Kahlz",
+    "html_url": "https://github.com/Kahlz/Kahlz",
+    "description": "Config files for my GitHub profile.",
+    "pushed_at": "2026-12-24T09:45:58Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "KClock",
+    "html_url": "https://github.com/Kahlz/KClock",
+    "description": null,
+    "pushed_at": "2026-12-24T07:45:29Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "Notes",
+    "html_url": "https://github.com/Kahlz/Notes",
+    "description": null,
+    "pushed_at": "2026-12-24T07:46:27Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "portfolio",
+    "html_url": "https://github.com/Kahlz/portfolio",
+    "description": "My first website with pure html and css",
+    "pushed_at": "2026-12-26T09:40:25Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "Project-Manager",
+    "html_url": "https://github.com/Kahlz/Project-Manager",
+    "description": "This is a project manager. You can add, delete, and edit project.",
+    "pushed_at": "2022-04-13T14:54:11Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "Reminder",
+    "html_url": "https://github.com/Kahlz/Reminder",
+    "description": null,
+    "pushed_at": "2026-12-25T08:27:51Z",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "SorterDownloads",
+    "html_url": "https://github.com/Kahlz/SorterDownloads",
+    "description": null,
+    "pushed_at": "2026-12-19T13:54:18Z",
+    "stargazers_count": 0,
+    "fork": false
+  }
+]
